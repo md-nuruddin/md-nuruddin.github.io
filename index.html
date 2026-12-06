@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ================= SEO (replace md-nuruddin) ================= -->
+<title>Md Nuruddin | PhD Candidate in Adaptive Optics &amp; Deep Learning, University of Canterbury</title>
+<meta name="description" content="Md Nuruddin is a PhD candidate in Electrical and Computer Engineering at the University of Canterbury, New Zealand, researching adaptive optics, wavefront reconstruction and deep learning for image restoration.">
+<meta name="keywords" content="Md Nuruddin, Nuruddin, adaptive optics, wavefront reconstruction, image denoising, computational imaging, deep learning, University of Canterbury, PhD">
+<meta name="author" content="Md Nuruddin">
+<link rel="canonical" href="https://md-nuruddin.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Md Nuruddin | PhD Candidate, Adaptive Optics & Deep Learning">
+<meta property="og:description" content="Teaching neural networks to see through turbulence, noise, dust and fog.">
+<meta property="og:url" content="https://md-nuruddin.github.io/">
+<meta property="og:image" content="https://md-nuruddin.github.io/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@type":"Person",
+  "name":"Md Nuruddin","jobTitle":"PhD Candidate",
+  "affiliation":{"@type":"CollegeOrUniversity","name":"University of Canterbury"},
+  "alumniOf":[{"@type":"CollegeOrUniversity","name":"Kyungsung University"},{"@type":"CollegeOrUniversity","name":"Eastern University"}],
+  "address":{"@type":"PostalAddress","addressLocality":"Christchurch","addressCountry":"NZ"},
+  "email":"mailto:md.nuruddin@pg.canterbury.ac.nz",
+  "url":"https://md-nuruddin.github.io/",
+  "image":"https://md-nuruddin.github.io/photo.jpg",
+  "knowsAbout":["Adaptive Optics","Wavefront Reconstruction","Computational Imaging","Image Denoising","Deep Learning"],
+  "sameAs":["https://scholar.google.com/citations?user=7WICu0wAAAAJ","https://www.linkedin.com/in/md-nuruddin-45571a454/","https://github.com/md-nuruddin"]
+}
+</script>
+<!-- ====================================================================== -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#070a14; --bg2:#0c1122; --panel:rgba(18,24,44,.72); --panel-solid:#121830;
+  --line:rgba(140,170,255,.12); --line2:rgba(140,170,255,.22);
+  --text:#e8ecf8; --muted:#94a0bf; --dim:#5f6a8a;
+  --cyan:#5ee7ff; --violet:#a78bfa; --pink:#f472b6; --amber:#fbbf24;
+  --grad:linear-gradient(120deg,var(--cyan),var(--violet) 55%,var(--pink));
+  --head:"Space Grotesk",sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",monospace;
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--violet);color:#fff}
+
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.glow{position:fixed;width:700px;height:700px;border-radius:50%;filter:blur(120px);opacity:.18;z-index:0;pointer-events:none}
+.glow.a{background:var(--cyan);top:-250px;left:-200px}
+.glow.b{background:var(--violet);bottom:-300px;right:-200px}
+
+.shell{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:40px 24px 60px;display:grid;grid-template-columns:330px 1fr;gap:28px;align-items:start}
+
+/* ---------- glass panels ---------- */
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 60px -20px rgba(0,0,0,.6)}
+
+/* ---------- sidebar ---------- */
+aside{position:sticky;top:40px;padding:34px 28px;text-align:center}
+.avatar-wrap{position:relative;width:170px;height:170px;margin:0 auto 22px}
+.avatar-wrap::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,var(--cyan),var(--violet),var(--pink),var(--cyan));animation:spin 6s linear infinite}
+.avatar-wrap::after{content:"";position:absolute;inset:-1px;border-radius:50%;background:var(--panel-solid)}
+.avatar{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 40%;padding:5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;color:#86efac;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);padding:4px 12px;border-radius:99px;margin-bottom:16px}
+.status i{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+aside h1{font-family:var(--head);font-size:1.85rem;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.role{margin-top:8px;font-size:.92rem;color:var(--muted)}
+.typed{display:block;margin-top:14px;font-family:var(--mono);font-size:.82rem;color:var(--cyan);min-height:1.4em}
+.typed::after{content:"▍";animation:blink 1s steps(1) infinite;color:var(--violet)}
+@keyframes blink{50%{opacity:0}}
+.sep{height:1px;background:var(--line);margin:24px 0}
+.contact{list-style:none;text-align:left;display:grid;gap:14px}
+.contact li{display:flex;gap:14px;align-items:center}
+.ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(94,231,255,.12),rgba(167,139,250,.12));border:1px solid var(--line2);color:var(--cyan)}
+.ic svg{width:18px;height:18px}
+.contact small{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.contact span,.contact a{font-size:.86rem;overflow-wrap:anywhere}
+.contact a[href^=mailto]{font-size:.78rem}
+.contact a.person{border-bottom:1px dashed var(--line2)}
+.ti a.lk{color:var(--cyan);border-bottom:1px dashed rgba(94,231,255,.4)}
+.ti a.lk:hover{border-bottom-style:solid}
+.contact a:hover{color:var(--cyan)}
+.socials{display:flex;justify-content:center;gap:10px;margin-top:24px}
+.socials a{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line2);color:var(--muted);transition:.25s}
+.socials a:hover{color:#fff;border-color:transparent;background:var(--grad);transform:translateY(-3px)}
+.socials svg{width:18px;height:18px}
+.cv-btn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;padding:13px;border-radius:14px;font-weight:600;font-size:.9rem;background:var(--grad);color:#0a0d1a;transition:.25s;box-shadow:0 10px 30px -10px rgba(167,139,250,.7)}
+.cv-btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px rgba(167,139,250,.9)}
+.cv-btn svg{width:18px;height:18px}
+
+/* ---------- main ---------- */
+main{min-width:0}
+.tabs{display:flex;gap:4px;padding:6px;margin-bottom:22px;position:sticky;top:16px;z-index:5;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:1;text-align:center;white-space:nowrap;padding:11px 18px;border-radius:14px;font-size:.9rem;font-weight:500;color:var(--muted);transition:.25s;position:relative}
+.tabs a:hover{color:var(--text)}
+.tabs a.on{color:#fff;background:linear-gradient(120deg,rgba(94,231,255,.18),rgba(167,139,250,.22));box-shadow:inset 0 0 0 1px var(--line2)}
+.page{display:none;padding:40px 44px;animation:rise .55s cubic-bezier(.2,.8,.2,1)}
+.page.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.kicker{font-family:var(--mono);font-size:.76rem;color:var(--cyan);letter-spacing:.08em}
+h2{font-family:var(--head);font-size:2.2rem;font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:6px 0 4px}
+h2 .g,.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{width:56px;height:4px;border-radius:4px;background:var(--grad);margin:14px 0 28px}
+h3.sub{font-family:var(--head);font-size:1.3rem;font-weight:600;margin:42px 0 18px;display:flex;align-items:center;gap:12px}
+h3.sub::after{content:"";flex:1;height:1px;background:var(--line)}
+p.lead{font-size:1.06rem;color:#c9d1e8;margin-bottom:14px;max-width:70ch}
+p.lead b{color:#fff;font-weight:600}
+
+/* hero banner inside about */
+.hero-line{font-family:var(--head);font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:700;line-height:1.1;letter-spacing:-.03em;margin:8px 0 22px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0 8px}
+.stat{padding:20px 18px;border-radius:16px;background:rgba(255,255,255,.025);border:1px solid var(--line);position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--grad);opacity:.8}
+.stat b{display:block;font-family:var(--head);font-size:2rem;font-weight:700;line-height:1}
+.stat span{font-size:.78rem;color:var(--muted)}
+
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{padding:24px;border-radius:18px;background:rgba(255,255,255,.025);border:1px solid var(--line);transition:.3s;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(94,231,255,.10),transparent 40%);opacity:0;transition:.3s;pointer-events:none}
+.card:hover{border-color:var(--line2);transform:translateY(-4px)}
+.card:hover::after{opacity:1}
+.card .ic{width:48px;height:48px;border-radius:14px;margin-bottom:16px}
+.card .ic svg{width:22px;height:22px}
+.card h4{font-family:var(--head);font-size:1.1rem;font-weight:600;margin-bottom:6px}
+.card p{font-size:.9rem;color:var(--muted)}
+
+/* demo */
+.demo{margin-top:8px;border-radius:18px;overflow:hidden;border:1px solid var(--line2);position:relative;aspect-ratio:16/7;background:#000;cursor:ew-resize;user-select:none;touch-action:none}
+.demo canvas{position:absolute;inset:0;width:100%;height:100%}
+.demo .after{clip-path:inset(0 0 0 50%)}
+.demo .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 18px var(--cyan)}
+.demo .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#fff;color:#0a0d1a;display:grid;place-items:center;font-size:1rem;font-weight:700}
+.demo .lbl{position:absolute;top:14px;font-family:var(--mono);font-size:.72rem;padding:5px 10px;border-radius:8px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.15)}
+.demo .lbl.l{left:14px;color:var(--pink)} .demo .lbl.r{right:14px;color:var(--cyan)}
+.cap{font-size:.82rem;color:var(--dim);margin-top:10px}
+
+/* pubs */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{font:500 .84rem var(--body);color:var(--muted);background:transparent;border:1px solid var(--line2);padding:8px 16px;border-radius:99px;cursor:pointer;transition:.2s}
+.filters button:hover{color:#fff}
+.filters button.on{background:var(--grad);color:#0a0d1a;border-color:transparent}
+.pub{display:grid;grid-template-columns:110px 1fr;gap:22px;padding:22px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.02);margin-bottom:14px;transition:.3s}
+.pub:hover{border-color:var(--line2);background:rgba(255,255,255,.04)}
+.pub.hide{display:none}
+.thumb{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-family:var(--head);font-weight:700;font-size:.95rem;letter-spacing:-.01em;color:#fff;position:relative;overflow:hidden}
+.thumb::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 30% 30%,rgba(255,255,255,.14) 0 1px,transparent 1px 9px);opacity:.6}
+.thumb span{position:relative}
+.t1{background:linear-gradient(135deg,#0ea5e9,#6366f1)} .t2{background:linear-gradient(135deg,#8b5cf6,#ec4899)}
+.t3{background:linear-gradient(135deg,#14b8a6,#0ea5e9)} .t4{background:linear-gradient(135deg,#f59e0b,#ef4444)} .t5{background:linear-gradient(135deg,#6366f1,#14b8a6)}
+.pub h4{font-family:var(--head);font-size:1.08rem;font-weight:600;line-height:1.35;margin-bottom:6px}
+.pub .au{font-size:.86rem;color:var(--muted)} .pub .au b{color:#fff;font-weight:600}
+.pub .ven{font-size:.84rem;color:var(--dim);font-style:italic;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-size:.72rem;font-weight:500;padding:4px 10px;border-radius:7px;background:rgba(94,231,255,.08);color:var(--cyan);border:1px solid rgba(94,231,255,.2)}
+a.chip:hover{background:rgba(94,231,255,.18)}
+.chip.award{background:rgba(251,191,36,.1);color:var(--amber);border-color:rgba(251,191,36,.3)}
+.chip.type{background:rgba(167,139,250,.1);color:var(--violet);border-color:rgba(167,139,250,.3)}
+
+.awards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.award-card{display:flex;gap:16px;align-items:flex-start;padding:20px;border-radius:16px;background:linear-gradient(145deg,rgba(251,191,36,.07),rgba(244,114,182,.04));border:1px solid rgba(251,191,36,.18)}
+.award-card .ic{color:var(--amber);background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.3)}
+.award-card h4{font-family:var(--head);font-size:1rem;font-weight:600}
+.award-card p{font-size:.84rem;color:var(--muted)}
+
+/* timeline */
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--cyan),var(--violet),transparent)}
+.ti{position:relative;margin-bottom:30px}
+.ti::before{content:"";position:absolute;left:-31px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.ti.now::before{border-color:#22c55e;box-shadow:0 0 14px #22c55e}
+.ti .when{font-family:var(--mono);font-size:.76rem;color:var(--cyan)}
+.ti h4{font-family:var(--head);font-size:1.15rem;font-weight:600;margin:2px 0}
+.ti .org{font-size:.9rem;color:#c9d1e8}
+.ti p{font-size:.88rem;color:var(--muted);margin-top:6px;max-width:68ch}
+.ti .gpa{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:.74rem;padding:3px 9px;border-radius:6px;background:rgba(167,139,250,.12);color:var(--violet)}
+
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.skill{padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.skill h5{font-family:var(--mono);font-size:.74rem;font-weight:500;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.skill div{display:flex;flex-wrap:wrap;gap:7px}
+.skill span{font-size:.82rem;padding:4px 11px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+
+.ielts{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.ielts div{text-align:center;padding:16px 8px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.ielts b{display:block;font-family:var(--head);font-size:1.6rem}
+.ielts span{font-size:.72rem;color:var(--muted)}
+.ielts div:first-child{background:linear-gradient(145deg,rgba(94,231,255,.12),rgba(167,139,250,.12));border-color:var(--line2)}
+
+.cta{margin-top:10px;padding:36px;border-radius:20px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(167,139,250,.25),transparent 70%),rgba(255,255,255,.02);border:1px solid var(--line2)}
+.cta h3{font-family:var(--head);font-size:1.7rem;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+.cta p{color:var(--muted);margin-bottom:22px}
+.cta a{display:inline-flex;gap:10px;align-items:center;padding:14px 26px;border-radius:14px;background:var(--grad);color:#0a0d1a;font-weight:600}
+
+footer{text-align:center;color:var(--dim);font-size:.8rem;padding-top:28px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+
+.kicker{font-family:var(--body)!important;font-size:.74rem!important;font-weight:600;letter-spacing:.18em!important;text-transform:uppercase}
+.hero-line{font-size:clamp(1.8rem,3.4vw,2.7rem)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.facts span{font-size:.82rem;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--line2);color:#d6dcf0}
+/* feature cards */
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.feat{position:relative;border-radius:20px;background:rgba(255,255,255,.025);overflow:hidden;transition:transform .35s,box-shadow .35s;isolation:isolate}
+.feat::before{content:"";position:absolute;inset:0;border-radius:20px;padding:1px;background:linear-gradient(140deg,var(--line2),transparent 40%,transparent 60%,var(--line2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;transition:.35s}
+.feat:hover{transform:translateY(-6px);box-shadow:0 24px 50px -20px var(--fc)}
+.feat:hover::before{background:linear-gradient(140deg,var(--fc),transparent 45%,transparent 55%,var(--fc2))}
+.f1{--fc:rgba(167,139,250,.55);--fc2:#5ee7ff} .f2{--fc:rgba(94,231,255,.5);--fc2:#a78bfa}
+.f3{--fc:rgba(244,114,182,.5);--fc2:#fbbf24} .f4{--fc:rgba(52,211,153,.5);--fc2:#5ee7ff}
+.viz{position:relative;height:150px;overflow:hidden;border-bottom:1px solid var(--line)}
+.f1 .viz{background:radial-gradient(circle at 30% 20%,rgba(167,139,250,.25),transparent 60%),#0a0f22}
+.f2 .viz{background:radial-gradient(circle at 50% 0%,rgba(94,231,255,.25),transparent 60%),#081322}
+.f3 .viz{background:#120a1a}
+.f4 .viz{background:radial-gradient(circle at 70% 80%,rgba(52,211,153,.18),transparent 60%),#07141a}
+.viz svg{position:absolute;inset:0;width:100%;height:100%}
+.viz-tag{position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:.68rem;color:#cfd6ee;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);padding:3px 8px;border-radius:6px;z-index:3}
+.feat-body{padding:20px 22px 24px}
+.num{font-family:var(--head);font-weight:700;font-size:.85rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.feat h4{font-family:var(--head);font-size:1.18rem;font-weight:600;margin:4px 0 6px}
+.feat p{font-size:.9rem;color:var(--muted)}
+/* mirror */
+.beam{position:absolute;left:50%;top:0;width:60%;height:80px;transform:translateX(-50%);background:linear-gradient(rgba(94,231,255,.0),rgba(94,231,255,.35));clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);animation:beam 2.4s ease-in-out infinite}
+@keyframes beam{50%{opacity:.5}}
+.mirror{position:absolute;left:12%;right:12%;top:78px;display:flex;gap:5px;align-items:flex-start}
+.mirror i{flex:1;height:44px;border-radius:3px 3px 6px 6px;background:linear-gradient(#bdf6ff,#5ee7ff 20%,#1e3a5f);box-shadow:0 -2px 10px rgba(94,231,255,.5);animation:act 1.8s ease-in-out var(--d) infinite alternate}
+@keyframes act{from{transform:translateY(-8px)}to{transform:translateY(8px)}}
+/* pixels */
+.px{position:absolute;inset:0;display:grid;grid-template-columns:repeat(24,1fr)}
+.px i{display:block}
+.clean{filter:blur(7px) saturate(1.1);transform:scale(1.12)}
+.clean{animation:wipe 4s ease-in-out infinite}
+.noisy{filter:saturate(.55) contrast(1.15)}
+.scan{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 16px #f472b6,0 0 4px #fff;animation:scan 4s ease-in-out infinite;z-index:2}
+@keyframes wipe{0%,10%{clip-path:inset(0 100% 0 0)}50%,60%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 100% 0 0)}}
+@keyframes scan{0%,10%{left:0}50%,60%{left:100%}100%{left:0}}
+/* net */
+.net line{stroke:rgba(94,231,255,.18);stroke-width:1}
+.net line.pulse{stroke:#34d399;stroke-width:1.6;stroke-dasharray:6 120;animation:flow 2.2s linear infinite}
+@keyframes flow{from{stroke-dashoffset:126}to{stroke-dashoffset:0}}
+.net circle{fill:#0b1f26;stroke:#34d399;stroke-width:1.5}
+.net circle.hot{animation:hot 2.2s ease-in-out infinite}
+@keyframes hot{50%{fill:#34d399}}
+@media (max-width:980px){.feats{grid-template-columns:1fr}}
+
+@media (max-width:980px){
+  .shell{grid-template-columns:1fr;padding:20px 14px 40px}
+  aside{position:relative;top:0}
+  .page{padding:28px 22px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cards,.awards,.skills{grid-template-columns:1fr}
+  .pub{grid-template-columns:1fr} .thumb{width:72px}
+  .ielts{grid-template-columns:repeat(3,1fr)}
+  h2{font-size:1.8rem}
+}
+
+/* ===== research: loop diagram ===== */
+p.lead.small{font-size:.95rem;color:var(--muted)}
+.loop{border-radius:20px;border:1px solid var(--line2);background:radial-gradient(circle at 20% 60%,rgba(94,231,255,.10),transparent 50%),radial-gradient(circle at 85% 20%,rgba(52,211,153,.10),transparent 45%),#070b18;padding:18px 18px 0;overflow:hidden}
+.loop-svg{width:100%;height:auto;display:block}
+.loop-svg .lbl{font:500 11px var(--body);fill:#aeb8d6;text-anchor:middle}
+.loop-svg .lbl.in{fill:#eafff6;font-weight:700;font-size:13px;font-family:var(--head)}
+.loop-svg .lbl.sm{font-size:9.5px;fill:#86efac;font-weight:500;font-family:var(--mono)}
+.loop-svg .box{fill:#111a33;stroke:rgba(140,170,255,.35);stroke-width:1.2}
+.loop-svg .box.hot{fill:#0b2a24;stroke:#34d399;stroke-width:1.6}
+.loop-svg .layer{fill:rgba(244,114,182,.10);stroke:rgba(244,114,182,.35);animation:sway 3s ease-in-out infinite}
+.loop-svg .layer.l2{animation-delay:-.8s}.loop-svg .layer.l3{animation-delay:-1.6s}
+@keyframes sway{50%{transform:translateY(6px)}}
+.loop-svg .flow{stroke-dasharray:6 8;animation:dash 1s linear infinite;fill:none}
+.loop-svg .ctrl{stroke-dasharray:3 6;animation:dash 0.7s linear infinite;fill:none}
+@keyframes dash{to{stroke-dashoffset:-14}}
+.loop-svg .acts rect{fill:#5ee7ff;animation:act2 1.4s ease-in-out infinite alternate}
+.loop-svg .acts rect:nth-child(2){animation-delay:.3s}.loop-svg .acts rect:nth-child(3){animation-delay:.6s}
+@keyframes act2{to{transform:translateY(4px)}}
+.loop-svg .node{cursor:pointer;transition:opacity .2s}
+.loop-svg .node:hover{filter:drop-shadow(0 0 6px rgba(94,231,255,.7))}
+.loop-svg.dim .node{opacity:.35}.loop-svg.dim .node.sel{opacity:1}
+.loop-info{margin:6px -18px 0;padding:16px 22px;border-top:1px solid var(--line);font-size:.92rem;color:#c9d1e8;min-height:76px;background:rgba(0,0,0,.25)}
+.loop-info b{color:#fff;font-family:var(--head)}
+
+/* ===== research: lab ===== */
+.lab{border-radius:20px;border:1px solid var(--line2);background:#060914;padding:18px;box-shadow:inset 0 0 60px rgba(94,231,255,.05)}
+.lab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lab-panel{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center}
+.lab-h{align-self:flex-start;font-family:var(--head);font-weight:600;font-size:.92rem;margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.lab-h span{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:.75rem;background:var(--grad);color:#0a0d1a}
+.lab canvas{width:100%;max-width:240px;aspect-ratio:1;border-radius:12px;background:#000;image-rendering:auto}
+.lab-f{font-size:.76rem;color:var(--dim);margin-top:8px;text-align:center;line-height:1.45;min-height:2.2em}
+.seg{display:inline-flex;padding:3px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line2)}
+.seg button{font:500 .82rem var(--body);color:var(--muted);background:none;border:0;padding:7px 14px;border-radius:9px;cursor:pointer;transition:.2s}
+.seg button.on{background:var(--grad);color:#0a0d1a}
+.seg.sm{margin-bottom:10px}.seg.sm button{font-size:.72rem;padding:5px 10px;white-space:nowrap}
+.strehl{width:100%;max-width:240px;margin-top:10px;display:flex;gap:12px;align-items:center}
+.strehl small{display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.strehl b{font-family:var(--head);font-size:1.6rem;line-height:1}
+.meter{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f472b6,#a78bfa,#5ee7ff,#34d399);transition:width .3s}
+.lab-ctrl{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.ctrl-g small{display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.ctrl-g small b{color:var(--cyan);font-family:var(--mono);text-transform:none;letter-spacing:0;margin-left:6px}
+.ctrl-g.grow{flex:1;min-width:200px}
+input[type=range]{width:100%;accent-color:#a78bfa}
+.tog{font:500 .82rem var(--body);padding:8px 16px;border-radius:10px;border:1px solid var(--line2);background:none;color:var(--muted);cursor:pointer}
+.tog.on{color:#0a0d1a;background:#34d399;border-color:transparent}
+
+/* ===== research: lineage ===== */
+.lineage{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;position:relative}
+
+.lin{position:relative;display:flex;flex-direction:column;padding:44px 16px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025);transition:.3s}
+.lin::before{content:"";position:absolute;top:15px;left:16px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan);box-shadow:0 0 12px var(--cyan)}
+a.lin:hover{transform:translateY(-4px);border-color:var(--line2);background:rgba(255,255,255,.05)}
+.lin.now{border-color:rgba(52,211,153,.4);background:linear-gradient(160deg,rgba(52,211,153,.12),rgba(94,231,255,.04))}
+.lin.now::before{border-color:#34d399;box-shadow:0 0 14px #34d399}
+.lin-y{font-family:var(--mono);font-size:.68rem;color:var(--cyan)}
+.lin.now .lin-y{color:#34d399}
+.lin h4{font-family:var(--head);font-size:.98rem;font-weight:600;line-height:1.3;margin:4px 0 6px}
+.lin p{font-size:.8rem;color:var(--muted);line-height:1.5;flex:1}
+.lin-stat{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line2)}
+.lin-stat b{display:block;font-family:var(--head);font-size:1.25rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lin-stat span{font-size:.72rem;color:var(--dim)}
+.lin-l{position:absolute;top:14px;right:14px;font-size:.68rem;color:var(--dim)}
+
+/* ===== publications ===== */
+.pub{grid-template-columns:230px 1fr!important;align-items:start}
+.pfig{position:relative;margin:0;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#000;cursor:zoom-in;border:1px solid var(--line)}
+.pfig img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.pfig:hover img{transform:scale(1.06)}
+.pfig.nofig{cursor:default}.pfig.nofig .thumb{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+.pf-l,.pf-r{position:absolute;bottom:8px;font:600 .64rem var(--mono);padding:2px 7px;border-radius:5px;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.15)}
+.pf-l{left:8px;color:var(--pink)}.pf-r{right:8px;color:var(--cyan)}
+.zoom{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(0,0,0,.6);font-size:.85rem;opacity:0;transition:.25s}
+.pfig:hover .zoom{opacity:1}
+.pub h4 a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s,color .2s}
+.pub h4 a:hover{color:var(--cyan);background-size:100% 1px}
+.tldr{font-size:.86rem;color:#c3cbe4;margin-top:8px;padding-left:10px;border-left:2px solid var(--violet)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.btn{font:600 .74rem var(--body);padding:6px 12px;border-radius:8px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:#dfe5f7;cursor:pointer;transition:.2s}
+.btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn.pdf{background:var(--grad);color:#0a0d1a;border-color:transparent}
+.btn.pdf:hover{color:#0a0d1a;filter:brightness(1.1)}
+.btn.done{border-color:#34d399;color:#34d399}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(3,5,12,.88);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;flex-direction:column;padding:30px;cursor:zoom-out}
+.lightbox.on{display:flex;animation:rise .3s}
+.lightbox img{max-width:min(1100px,95vw);max-height:80vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6);background:#fff}
+.lightbox p{color:#c9d1e8;font-size:.9rem;margin-top:14px;max-width:800px;text-align:center}
+
+@media (max-width:980px){
+  .lab-grid{grid-template-columns:1fr}
+  .lineage{grid-template-columns:1fr}.lineage::before{display:none}
+  .pub{grid-template-columns:1fr!important}
+  .loop{padding:10px 6px 0}.loop-info{margin:6px -6px 0}
+}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="glow a"></div><div class="glow b"></div>
+
+<div class="shell">
+
+<!-- ======================= SIDEBAR ======================= -->
+<aside class="glass">
+  <div class="avatar-wrap"><img class="avatar" src="photo.jpg" alt="Md Nuruddin, PhD candidate at the University of Canterbury"></div>
+  <div class="status"><i></i>PhD Candidate · UC</div>
+  <h1>Md Nuruddin</h1>
+  <p class="role">Electrical &amp; Computer Engineering<br>University of Canterbury, NZ</p>
+  <span class="typed" id="typed"></span>
+
+  <div class="sep"></div>
+  <ul class="contact">
+    <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+      <div><small>Email</small><a href="mailto:md.nuruddin@pg.canterbury.ac.nz">md.nuruddin@pg.canterbury.ac.nz</a></div></li>
+    <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+      <div><small>Location</small><span>Christchurch, New Zealand</span></div></li>
+    <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+      <div><small>Supervisor</small><a class="person" href="https://profiles.canterbury.ac.nz/Richard-Clare" target="_blank" rel="noopener">Assoc. Prof. Richard Clare ↗</a></div></li>
+    <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+      <div><small>Co-supervisor</small><a class="person" href="https://profiles.canterbury.ac.nz/Le-Yang" target="_blank" rel="noopener">Le Yang ↗</a></div></li>
+  </ul>
+
+  <div class="socials">
+    <a href="https://scholar.google.com/citations?user=7WICu0wAAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14Zm0-24L0 9.5l4.84 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.16 4.44L24 9.5Z"/></svg></a>
+    <a href="https://www.linkedin.com/in/md-nuruddin-45571a454/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+    <a href="https://github.com/md-nuruddin" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.72-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg></a>
+  </div>
+
+  <a class="cv-btn" href="cv.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Download CV</a>
+</aside>
+
+<!-- ======================= MAIN ======================= -->
+<main>
+  <nav class="tabs glass">
+    <a href="#about" class="on">About</a>
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#resume">Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- ABOUT -->
+  <section class="page glass on" id="about">
+    <span class="kicker">About me</span>
+    <p class="hero-line">Turbulence blurs. Noise hides. Fog erases.<br><span class="g">I build networks that bring the picture back.</span></p>
+
+    <div class="facts">
+      <span>📍 Christchurch, NZ</span><span>🎓 UC Doctoral Scholar</span><span>🏆 2 Best/Excellence Paper Awards</span><span>🌏 Bangladesh → Korea → New Zealand</span>
+    </div>
+
+    <p class="lead">I'm a PhD candidate at the University of Canterbury, researching <b>Adaptive Optics with Convolutional Neural Networks</b> under Assoc. Prof. Richard Clare and Le Yang. Starlight gets bent and twisted by the atmosphere long before it reaches a telescope. I'm teaching CNNs to read those distortions from a wavefront sensor fast enough to undo them in real time.</p>
+    <p class="lead">I came here from South Korea, where my M.Sc. at Kyungsung University turned into <b>five papers and two paper awards</b> on rescuing images from noise, dust and fog. Before research, I ran quality assurance on a 400-person production floor at OPPO Bangladesh. That's where I learned that <b>zero defects</b> is a target you can actually hit.</p>
+
+    <div class="stats">
+      <div class="stat reveal"><b class="count" data-to="5">0</b><span>Publications</span></div>
+      <div class="stat reveal"><b class="count" data-to="4">0</b><span>Awards &amp; honours</span></div>
+      <div class="stat reveal"><b>4.26</b><span>M.Sc. CGPA / 4.50</span></div>
+      <div class="stat reveal"><b>3</b><span>Countries: BD · KR · NZ</span></div>
+    </div>
+
+    <h3 class="sub">What I'm doing</h3>
+    <div class="feats">
+
+      <div class="feat f1 reveal">
+        <div class="viz">
+          <svg viewBox="0 0 300 140" preserveAspectRatio="none">
+            <defs><linearGradient id="gw" x1="0" x2="1"><stop offset="0" stop-color="#f472b6"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#5ee7ff"/></linearGradient></defs>
+            <g stroke="url(#gw)" stroke-width="2.5" fill="none" stroke-linecap="round">
+              <path><animate attributeName="d" dur="4s" repeatCount="indefinite" values="M10 40 C60 10,90 70,150 40 S240 10,290 40;M10 40 C60 40,90 40,150 40 S240 40,290 40;M10 40 C60 10,90 70,150 40 S240 10,290 40"/></path>
+              <path opacity=".7"><animate attributeName="d" dur="4s" begin=".25s" repeatCount="indefinite" values="M10 70 C60 95,100 45,150 70 S250 95,290 70;M10 70 C60 70,100 70,150 70 S250 70,290 70;M10 70 C60 95,100 45,150 70 S250 95,290 70"/></path>
+              <path opacity=".45"><animate attributeName="d" dur="4s" begin=".5s" repeatCount="indefinite" values="M10 100 C70 75,90 125,150 100 S230 75,290 100;M10 100 C70 100,90 100,150 100 S230 100,290 100;M10 100 C70 75,90 125,150 100 S230 75,290 100"/></path>
+            </g>
+          </svg>
+          <span class="viz-tag">distorted → flat</span>
+        </div>
+        <div class="feat-body"><span class="num">01</span><h4>Wavefront reconstruction</h4><p>CNNs that read raw wavefront sensor signals and estimate the optical aberration directly.</p></div>
+      </div>
+
+      <div class="feat f2 reveal">
+        <div class="viz">
+          <div class="beam"></div>
+          <div class="mirror">
+            <i style="--d:0s"></i><i style="--d:.15s"></i><i style="--d:.3s"></i><i style="--d:.45s"></i><i style="--d:.6s"></i><i style="--d:.75s"></i><i style="--d:.9s"></i><i style="--d:1.05s"></i><i style="--d:1.2s"></i><i style="--d:1.35s"></i><i style="--d:1.5s"></i><i style="--d:1.65s"></i>
+          </div>
+          <span class="viz-tag">deformable mirror</span>
+        </div>
+        <div class="feat-body"><span class="num">02</span><h4>Adaptive optics</h4><p>Cancelling atmospheric turbulence hundreds of times a second, so telescopes see at their physical limit.</p></div>
+      </div>
+
+      <div class="feat f3 reveal">
+        <div class="viz">
+          <div class="px noisy" id="pxNoisy"></div>
+          <div class="px clean" id="pxClean"></div>
+          <div class="scan"></div>
+          <span class="viz-tag">noisy → restored</span>
+        </div>
+        <div class="feat-body"><span class="num">03</span><h4>Image restoration</h4><p>Denoising, dehazing and visibility restoration with attention and frequency-domain networks.</p></div>
+      </div>
+
+      <div class="feat f4 reveal">
+        <div class="viz">
+          <svg viewBox="0 0 300 140" preserveAspectRatio="xMidYMid meet" class="net">
+            <g class="edges"></g><g class="nodes"></g>
+          </svg>
+          <span class="viz-tag">physics + learning</span>
+        </div>
+        <div class="feat-body"><span class="num">04</span><h4>Machine learning for optics</h4><p>Bringing deep learning and optical physics together in computational imaging systems.</p></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section class="page glass" id="research">
+    <span class="kicker">Research</span>
+    <h2>Seeing <span class="g">clearly</span>, at the limit</h2>
+    <div class="bar"></div>
+    <p class="lead">Starlight crosses the galaxy untouched, then gets crumpled in the last few kilometres by Earth's turbulent atmosphere. <b>Adaptive optics</b> measures that damage with a wavefront sensor and cancels it with a deformable mirror, hundreds of times a second. My PhD, <b>Adaptive Optics with Convolutional Neural Networks</b>, puts a CNN at the heart of that loop.</p>
+
+    <h3 class="sub">How the loop works</h3>
+    <div class="loop">
+      <svg viewBox="0 0 800 250" class="loop-svg" role="img" aria-label="Diagram of an adaptive optics system with a CNN reconstructor">
+        <defs>
+          <radialGradient id="starG"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#bdf6ff"/><stop offset="1" stop-color="#5ee7ff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="beamG" x1="0" x2="1"><stop offset="0" stop-color="#5ee7ff" stop-opacity=".9"/><stop offset="1" stop-color="#a78bfa" stop-opacity=".9"/></linearGradient>
+          <filter id="glowF"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <!-- beam -->
+        <path d="M40 160 H520" stroke="url(#beamG)" stroke-width="3" class="flow"/>
+        <path d="M520 160 H700" stroke="#5ee7ff" stroke-width="3" class="flow"/>
+        <path d="M520 160 V75" stroke="#a78bfa" stroke-width="2.5" class="flow"/>
+        <!-- control path -->
+        <path d="M562 48 H612" stroke="#34d399" stroke-width="2" class="ctrl"/>
+        <path d="M680 78 V112 H385 V138" stroke="#34d399" stroke-width="2" fill="none" class="ctrl"/>
+
+        <!-- star -->
+        <g class="node" data-k="star"><circle cx="40" cy="160" r="26" fill="url(#starG)"/><circle cx="40" cy="160" r="5" fill="#fff"/>
+          <text x="40" y="208" class="lbl">Star</text></g>
+        <!-- flat wavefronts -->
+        <g stroke="#bdf6ff" stroke-width="2" opacity=".8"><path d="M82 128 V192"/><path d="M96 128 V192"/></g>
+        <!-- atmosphere -->
+        <g class="node" data-k="atmo">
+          <rect x="118" y="100" width="22" height="120" rx="8" class="layer"/><rect x="150" y="100" width="22" height="120" rx="8" class="layer l2"/><rect x="182" y="100" width="22" height="120" rx="8" class="layer l3"/>
+          <text x="161" y="240" class="lbl">Atmosphere</text></g>
+        <!-- distorted wavefronts -->
+        <g stroke="#f472b6" stroke-width="2" fill="none">
+          <path><animate attributeName="d" dur="2.4s" repeatCount="indefinite" values="M226 128 C236 140,216 150,226 160 S236 182,226 192;M226 128 C216 140,236 150,226 160 S216 182,226 192;M226 128 C236 140,216 150,226 160 S236 182,226 192"/></path>
+          <path><animate attributeName="d" dur="2.4s" begin=".4s" repeatCount="indefinite" values="M242 128 C252 140,232 150,242 160 S252 182,242 192;M242 128 C232 140,252 150,242 160 S232 182,242 192;M242 128 C252 140,232 150,242 160 S252 182,242 192"/></path>
+        </g>
+        <!-- telescope -->
+        <g class="node" data-k="tel"><path d="M282 118 Q300 160 282 202" stroke="#e8ecf8" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <text x="290" y="240" class="lbl">Telescope</text></g>
+        <!-- DM -->
+        <g class="node" data-k="dm">
+          <rect x="360" y="138" width="50" height="44" rx="6" class="box"/>
+          <g class="acts"><rect x="366" y="146" width="6" height="28" rx="2"/><rect x="378" y="146" width="6" height="28" rx="2"/><rect x="390" y="146" width="6" height="28" rx="2"/><rect x="402" y="146" width="2" height="28" rx="1" opacity="0"/></g>
+          <text x="385" y="208" class="lbl">Deformable mirror</text></g>
+        <!-- corrected wavefronts -->
+        <g stroke="#5ee7ff" stroke-width="2" opacity=".9"><path d="M440 132 V188"/><path d="M454 132 V188"/></g>
+        <!-- beam splitter -->
+        <g class="node" data-k="bs"><path d="M505 175 L535 145" stroke="#cfd6ee" stroke-width="4" stroke-linecap="round"/>
+          <text x="520" y="208" class="lbl">Beam splitter</text></g>
+        <!-- WFS -->
+        <g class="node" data-k="wfs"><rect x="478" y="20" width="84" height="56" rx="10" class="box"/>
+          <g fill="#a78bfa"><circle cx="500" cy="40" r="3"/><circle cx="512" cy="38" r="3"/><circle cx="524" cy="41" r="3"/><circle cx="536" cy="39" r="3"/><circle cx="500" cy="56" r="3"/><circle cx="513" cy="55" r="3"/><circle cx="525" cy="57" r="3"/><circle cx="537" cy="54" r="3"/></g>
+          <text x="520" y="12" class="lbl">Wavefront sensor</text></g>
+        <!-- CNN -->
+        <g class="node cnn" data-k="cnn"><rect x="614" y="18" width="132" height="60" rx="12" class="box hot" filter="url(#glowF)"/>
+          <g fill="#34d399"><circle cx="634" cy="36" r="3.5"/><circle cx="634" cy="60" r="3.5"/><circle cx="656" cy="30" r="3.5"/><circle cx="656" cy="48" r="3.5"/><circle cx="656" cy="66" r="3.5"/><circle cx="678" cy="40" r="3.5"/><circle cx="678" cy="56" r="3.5"/></g>
+          <g stroke="#34d399" stroke-width=".8" opacity=".6"><path d="M634 36 L656 30 M634 36 L656 48 M634 36 L656 66 M634 60 L656 30 M634 60 L656 48 M634 60 L656 66 M656 30 L678 40 M656 48 L678 40 M656 66 L678 56 M656 48 L678 56"/></g>
+          <text x="712" y="45" class="lbl in">CNN</text><text x="712" y="60" class="lbl in sm">my PhD</text></g>
+        <!-- camera -->
+        <g class="node" data-k="cam"><rect x="700" y="138" width="70" height="44" rx="8" class="box"/><circle cx="735" cy="160" r="10" fill="none" stroke="#5ee7ff" stroke-width="2"/><circle cx="735" cy="160" r="3" fill="#fff"/>
+          <text x="735" y="208" class="lbl">Science camera</text></g>
+      </svg>
+      <div class="loop-info" id="loopInfo"><b>Tap any part of the diagram</b> to see what it does.</div>
+    </div>
+
+    <h3 class="sub">Try it: a live adaptive optics lab</h3>
+    <div class="lab" id="lab">
+      <div class="lab-grid">
+        <div class="lab-panel">
+          <div class="lab-h"><span>1</span>Incoming wavefront</div>
+          <canvas id="cvPhase" width="192" height="192"></canvas>
+          <div class="lab-f">Turbulent phase drifting with the wind</div>
+        </div>
+        <div class="lab-panel">
+          <div class="lab-h"><span>2</span>What the sensor sees</div>
+          <div class="seg sm" id="wfsSeg"><button data-w="sh" class="on" title="Shack-Hartmann">S-H</button><button data-w="py">Pyramid</button><button data-w="bio">Bi-O edge</button></div>
+          <canvas id="cvWfs" width="192" height="192"></canvas>
+          <div class="lab-f" id="wfsCap"></div>
+        </div>
+        <div class="lab-panel">
+          <div class="lab-h"><span>3</span>The star in the camera</div>
+          <canvas id="cvPsf" width="192" height="192"></canvas>
+          <div class="strehl"><div><small>Strehl ratio</small><b id="strehlV">0.00</b></div><div class="meter"><i id="strehlBar"></i></div></div>
+        </div>
+      </div>
+      <div class="lab-ctrl">
+        <div class="ctrl-g"><small>Correction</small>
+          <div class="seg" id="modeSeg"><button data-m="off">Off</button><button data-m="ls">Least squares</button><button data-m="cnn" class="on">CNN</button></div></div>
+        <div class="ctrl-g grow"><small>Turbulence strength <b id="dr0V">D/r₀ = 8</b></small>
+          <input type="range" id="dr0" min="2" max="14" step="1" value="8"></div>
+        <div class="ctrl-g"><small>Wind</small><button class="tog on" id="windBtn">On</button></div>
+      </div>
+    </div>
+    <p class="cap">This simulation runs live in your browser: a Kolmogorov phase screen blown across the telescope, with the star's image computed by FFT. Correction levels are illustrative, not measured results.</p>
+
+    <h3 class="sub">Building on my group's work</h3>
+    <p class="lead small">I joined a group at UC that is already pushing machine learning into adaptive optics. Here is the thread my PhD picks up.</p>
+    <div class="lineage">
+      <a class="lin reveal" href="https://doi.org/10.1109/IVCNZ64857.2024.10794470" target="_blank" rel="noopener">
+        <span class="lin-y">2024 · IVCNZ</span><h4>A CNN for the Shack-Hartmann sensor</h4>
+        <p>Patel, Yang &amp; Clare trained an AlexNet-style CNN to read Zernike coefficients straight from spot images.</p>
+        <div class="lin-stat"><b>42.5%</b><span>lower wavefront error than least squares</span></div><span class="lin-l">DOI ↗</span></a>
+      <a class="lin reveal" href="https://doi.org/10.1109/IVCNZ64857.2024.10794475" target="_blank" rel="noopener">
+        <span class="lin-y">2024 · IVCNZ</span><h4>A CNN for pyramid-type sensors</h4>
+        <p>The same idea extended to 3-, 4-, 6-sided and cone sensors, all beating the classic reconstructor.</p>
+        <div class="lin-stat"><b>up to 78%</b><span>lower error than least squares</span></div><span class="lin-l">DOI ↗</span></a>
+      <a class="lin reveal" href="https://doi.org/10.1364/AO.570665" target="_blank" rel="noopener">
+        <span class="lin-y">2025 · Applied Optics</span><h4>Tuning the bi-orthogonal edge sensor</h4>
+        <p>Clare showed the bi-o edge out-performs pyramid, roof, 3-sided and cone sensors on noise sensitivity, and suggested pairing it with a CNN.</p>
+        <div class="lin-stat"><b>+8%</b><span>closed-loop Strehl with a sigmoid mask</span></div><span class="lin-l">DOI ↗</span></a>
+      <a class="lin reveal" href="https://doi.org/10.1109/IVCNZ67716.2025.11281865" target="_blank" rel="noopener">
+        <span class="lin-y">2025 · IVCNZ</span><h4>Choosing guide stars for tomography</h4>
+        <p>Hopkins, Yang &amp; Clare predicted asterism quality from star geometry alone, for imaging satellites from Mt John.</p>
+        <div class="lin-stat"><b>R² = 0.951</b><span>with a small neural network</span></div><span class="lin-l">DOI ↗</span></a>
+      <div class="lin now reveal">
+        <span class="lin-y">Now · My PhD</span><h4>CNNs for the next generation of sensors</h4>
+        <p>Taking learned wavefront reconstruction to the newest, most sensitive sensors, starting with the bi-o edge.</p>
+        <div class="lin-stat"><b>2026 →</b><span>Adaptive Optics with Convolutional Neural Networks</span></div></div>
+    </div>
+
+    <h3 class="sub">Research interests</h3>
+    <div class="facts"><span>🔭 Adaptive Optics</span><span>🌊 Wavefront Reconstruction</span><span>📷 Computational Imaging</span><span>🧠 Machine Learning for Optical Systems</span><span>✨ Deep Learning for Image Restoration</span></div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section class="page glass" id="publications">
+    <span class="kicker">Publications</span>
+    <h2>Papers &amp; <span class="g">awards</span></h2>
+    <div class="bar"></div>
+
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">All · 5</button>
+      <button data-f="journal">Journal · 3</button>
+      <button data-f="conf">Conference · 2</button>
+    </div>
+
+    <article class="pub" data-t="journal">
+      <figure class="pfig" data-full="fig-lcvr-full.jpg" data-cap="LCVR-Net: vehicle detection on dust- and fog-degraded CCTV frames, before and after restoration.">
+        <img src="fig-lcvr.jpg" alt="LCVR-Net restoring a dusty traffic camera image and recovering missed vehicle detections" loading="lazy">
+        <span class="pf-l">Dust</span><span class="pf-r">Restored</span><span class="zoom">⤢</span>
+      </figure>
+      <div class="pbody">
+        <h4><a href="https://www.mdpi.com/2076-3417/16/18/9269" target="_blank" rel="noopener">LCVR-Net: Dual-Attention Visibility Restoration for Traffic Surveillance Under Dust and Fog Degradation</a></h4>
+        <p class="au"><b>Md Nuruddin</b>, Ho-Sang Lee*</p>
+        <p class="ven">Applied Sciences (MDPI), vol. 16, no. 18, Art. 9269, 2026</p>
+        <p class="tldr">A lightweight network (under 0.4 M parameters) that clears dust and fog from CCTV footage and helps a detector find vehicles it had missed.</p>
+        <div class="acts">
+          <a class="btn pdf" href="paper-lcvrnet.pdf" target="_blank" rel="noopener">PDF</a>
+          <a class="btn" href="https://www.mdpi.com/2076-3417/16/18/9269" target="_blank" rel="noopener">Paper ↗</a>
+          <a class="btn" href="https://doi.org/10.3390/app16189269" target="_blank" rel="noopener">DOI</a>
+          <button class="btn cite" data-c="Md Nuruddin and Ho-Sang Lee, &quot;LCVR-Net: Dual-Attention Visibility Restoration for Traffic Surveillance Under Dust and Fog Degradation,&quot; Applied Sciences, vol. 16, no. 18, Art. no. 9269, 2026, doi: 10.3390/app16189269.">Cite</button>
+          <span class="chip type">Journal · Open access</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="pub" data-t="journal">
+      <figure class="pfig" data-full="fig-dgfs-full.jpg" data-cap="DGFSNet: the input, noisy and enhanced images in the spatial and frequency domains.">
+        <img src="fig-dgfs.jpg" alt="DGFSNet spatial and frequency domain comparison" loading="lazy" style="object-position:50% 30%">
+        <span class="zoom">⤢</span>
+      </figure>
+      <div class="pbody">
+        <h4><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12586819" target="_blank" rel="noopener">DGFSNet: Dynamic Gate Frequency-Spatial Neural Network for Image Denoising</a></h4>
+        <p class="au"><b>Md Nuruddin</b>, Mahfuza Alam Khushbo, Ho-Sang Lee*</p>
+        <p class="ven">Journal of the Korea Institute of Information and Communication Engineering (JKIICE), vol. 30, no. 2, pp. 245-254, 2026</p>
+        <p class="tldr">Two branches, one in the frequency domain and one in the spatial domain, fused pixel by pixel with a learned softmax gate.</p>
+        <div class="acts">
+          <a class="btn pdf" href="paper-dgfsnet.pdf" target="_blank" rel="noopener">PDF</a>
+          <a class="btn" href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12586819" target="_blank" rel="noopener">Paper ↗</a>
+          <a class="btn" href="https://doi.org/10.6109/jkiice.2026.30.2.245" target="_blank" rel="noopener">DOI</a>
+          <button class="btn cite" data-c="Md Nuruddin, Mahfuza Alam Khushbo, and Ho-Sang Lee, &quot;DGFSNet: Dynamic Gate Frequency-Spatial Neural Network for Image Denoising,&quot; Journal of the Korea Institute of Information and Communication Engineering, vol. 30, no. 2, pp. 245-254, 2026, doi: 10.6109/jkiice.2026.30.2.245.">Cite</button>
+          <span class="chip type">Journal · Open access</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="pub" data-t="journal">
+      <figure class="pfig" data-full="fig-srnet.jpg" data-cap="The denoising task SRNet tackles: a noisy input (Gaussian noise, σ = 25) and the clean target image.">
+        <img src="fig-srnet.jpg" alt="Noisy and clean versions of a spiral staircase image" loading="lazy">
+        <span class="pf-l">Noisy</span><span class="pf-r">Clean</span><span class="zoom">⤢</span>
+      </figure>
+      <div class="pbody">
+        <h4><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12570134" target="_blank" rel="noopener">SRNet: Image Denoising Using Symmetry Residual Network</a></h4>
+        <p class="au">Mahfuza Alam Khushbo, <b>Md Nuruddin</b>, Ho-Sang Lee*</p>
+        <p class="ven">Journal of the Korea Institute of Information and Communication Engineering (JKIICE), vol. 30, no. 1, pp. 82-91, 2026</p>
+        <div class="acts">
+          <a class="btn" href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12570134" target="_blank" rel="noopener">Paper ↗</a>
+          <button class="btn cite" data-c="Mahfuza Alam Khushbo, Md Nuruddin, and Ho-Sang Lee, &quot;SRNet: Image Denoising Using Symmetry Residual Network,&quot; Journal of the Korea Institute of Information and Communication Engineering, vol. 30, no. 1, pp. 82-91, 2026.">Cite</button>
+          <span class="chip type">Journal</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="pub" data-t="conf">
+      <figure class="pfig" data-full="fig-danet-full.jpg" data-cap="DANet: denoising results at σ = 25 compared with DnCNN, FFDNet and IRCNN.">
+        <img src="fig-danet.jpg" alt="DANet noisy versus denoised building" loading="lazy">
+        <span class="pf-l">Noisy</span><span class="pf-r">DANet</span><span class="zoom">⤢</span>
+      </figure>
+      <div class="pbody">
+        <h4><a href="https://kiice.org/conference/2025kiice/static/488" target="_blank" rel="noopener">DANet: A Dual-Attention Network for Image Denoising</a></h4>
+        <p class="au"><b>Md Nuruddin</b>, Mahfuza Alam Khushbo, Ho-Sang Lee*</p>
+        <p class="ven">Proceedings of the 2025 KIICE Fall Conference, pp. 645-647</p>
+        <div class="acts">
+          <a class="btn pdf" href="paper-danet.pdf" target="_blank" rel="noopener">PDF</a>
+          <a class="btn" href="https://kiice.org/conference/2025kiice/static/488" target="_blank" rel="noopener">Conference ↗</a>
+          <button class="btn cite" data-c="Md Nuruddin, Mahfuza Alam Khushbo, and Ho-Sang Lee, &quot;DANet: A Dual-Attention Network for Image Denoising,&quot; in Proceedings of the 2025 KIICE Fall Conference, pp. 645-647, 2025.">Cite</button>
+          <span class="chip award">🏆 Excellence Paper Award</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="pub" data-t="conf">
+      <figure class="pfig" data-full="fig-sdpb-full.jpg" data-cap="SDPBNet: visual comparison with existing methods on the Kodak24 dataset.">
+        <img src="fig-sdpb.jpg" alt="SDPBNet noisy versus denoised parrots" loading="lazy">
+        <span class="pf-l">Noisy</span><span class="pf-r">SDPBNet</span><span class="zoom">⤢</span>
+      </figure>
+      <div class="pbody">
+        <h4><a href="https://kiice.org/conference/2025kiice/static/488" target="_blank" rel="noopener">SDPBNet: Image Denoising Using Successive Dual Pooling Block Network</a></h4>
+        <p class="au">Mahfuza Alam Khushbo, <b>Md Nuruddin</b>, Ho-Sang Lee*</p>
+        <p class="ven">Proceedings of the 2025 KIICE Fall Conference, pp. 635-637</p>
+        <div class="acts">
+          <a class="btn pdf" href="paper-sdpbnet.pdf" target="_blank" rel="noopener">PDF</a>
+          <a class="btn" href="https://kiice.org/conference/2025kiice/static/488" target="_blank" rel="noopener">Conference ↗</a>
+          <button class="btn cite" data-c="Mahfuza Alam Khushbo, Md Nuruddin, and Ho-Sang Lee, &quot;SDPBNet: Image Denoising Using Successive Dual Pooling Block Network,&quot; in Proceedings of the 2025 KIICE Fall Conference, pp. 635-637, 2025.">Cite</button>
+          <span class="chip type">Conference</span>
+        </div>
+      </div>
+    </article>
+
+    <h3 class="sub">Awards &amp; honours</h3>
+    <div class="awards">
+      <div class="award-card reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><div><h4>UC Doctoral Scholarship</h4><p>University of Canterbury</p></div></div>
+      <div class="award-card reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></span><div><h4>Dean's Award for Academic Excellence</h4><p>Kyungsung University, 2026 Graduation</p></div></div>
+      <div class="award-card reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><div><h4>Excellence Paper Award</h4><p>DANet, KIICE 2025 General Conference</p></div></div>
+      <div class="award-card reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8L12 2Z"/></svg></span><div><h4>Best Paper Award</h4><p>CNN-Diffusion Framework for Real-World Image Dehazing, 2nd GMRC International Academic Conference, 2025</p></div></div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section class="page glass" id="resume">
+    <span class="kicker">Resume</span>
+    <h2>The <span class="g">journey</span> so far</h2>
+    <div class="bar"></div>
+
+    <h3 class="sub" style="margin-top:0">Education</h3>
+    <div class="tl">
+      <div class="ti now reveal"><span class="when">Nov 2026 - Present</span><h4>PhD in Electrical and Computer Engineering</h4><div class="org">University of Canterbury, New Zealand</div>
+        <p>Thesis: Adaptive Optics with Convolutional Neural Networks. Funded by the UC Doctoral Scholarship.<br>Supervisor: <a class="lk" href="https://profiles.canterbury.ac.nz/Richard-Clare" target="_blank" rel="noopener">Assoc. Prof. Richard Clare</a> · Co-supervisor: <a class="lk" href="https://profiles.canterbury.ac.nz/Le-Yang" target="_blank" rel="noopener">Le Yang</a></p></div>
+      <div class="ti reveal"><span class="when">Mar 2024 - Feb 2026</span><h4>M.Sc. in Global IT Engineering</h4><div class="org">Kyungsung University, South Korea</div>
+        <p>Thesis: Adaptive Frequency-Spatial Deep Networks for Image Denoising. Built deep learning frameworks that recover structured visual information from degraded observations.<br>Supervisor: <a class="lk" href="https://sciprofiles.com/profile/5579589" target="_blank" rel="noopener">Ho-Sang Lee</a></p><span class="gpa">CGPA 4.26 / 4.50 · Dean's Award</span></div>
+      <div class="ti reveal"><span class="when">May 2018 - Jun 2022</span><h4>B.Sc. in Electrical and Electronic Engineering</h4><div class="org">Eastern University, Bangladesh</div>
+        <p>Thesis: cost-effective design and techno-economic analysis of a solar-powered EV charging station built onto existing filling stations.</p><span class="gpa">CGPA 3.88 / 4.00</span></div>
+    </div>
+
+    <h3 class="sub">Experience</h3>
+    <div class="tl">
+      <div class="ti reveal"><span class="when">Oct 2022 - Mar 2024</span><h4>Quality Assurance Engineer</h4><div class="org">Benli Electronics Enterprise (OPPO Bangladesh), Gazipur</div>
+        <p>Managed 15 quality checkers in a 400-person facility. Led two of three DMAIC projects, reducing defective product outflow from 1.5% to 0% and saving BDT 92,000 in scrap costs.</p></div>
+      <div class="ti reveal"><span class="when">Sep 2025 - Present</span><h4>Co-Founder, AI &amp; Vision Research Club</h4><div class="org">Kyungsung University</div></div>
+      <div class="ti reveal"><span class="when">Feb 2019 - Jun 2022</span><h4>Member, IEEE Student Branch</h4><div class="org">Eastern University</div></div>
+      <div class="ti reveal"><span class="when">Dec 2016 - Jun 2024</span><h4>Volunteer</h4><div class="org">JAAGO Foundation, Bangladesh</div></div>
+    </div>
+
+    <h3 class="sub">Skills</h3>
+    <div class="skills">
+      <div class="skill"><h5>Deep learning</h5><div><span>PyTorch</span><span>TensorFlow</span><span>OpenCV</span></div></div>
+      <div class="skill"><h5>Programming</h5><div><span>Python</span><span>MATLAB</span><span>C</span></div></div>
+      <div class="skill"><h5>Simulation</h5><div><span>Simulink</span><span>PVsyst</span><span>SketchUp</span><span>Proteus</span></div></div>
+      <div class="skill"><h5>Languages</h5><div><span>Bangla · Native</span><span>English · Proficient</span><span>Korean · Basic</span></div></div>
+    </div>
+
+    <h3 class="sub">IELTS · April 2026</h3>
+    <div class="ielts">
+      <div><b>7.5</b><span>Overall</span></div><div><b>7</b><span>Listening</span></div><div><b>8.5</b><span>Reading</span></div><div><b>7</b><span>Writing</span></div><div><b>7</b><span>Speaking</span></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="page glass" id="contact">
+    <span class="kicker">Contact</span>
+    <h2>Let's <span class="g">talk</span></h2>
+    <div class="bar"></div>
+    <p class="lead">I'm always glad to hear about collaborations in adaptive optics, computational imaging and image restoration, as well as invitations to talk or review.</p>
+    <div class="cta">
+      <h3>Have an idea or a question?</h3>
+      <p>The fastest way to reach me is email.</p>
+      <a href="mailto:md.nuruddin@pg.canterbury.ac.nz">✉ md.nuruddin@pg.canterbury.ac.nz</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Md Nuruddin · Christchurch, New Zealand</footer>
+</main>
+</div>
+
+<script>
+/* ---------- tabs ---------- */
+const tabs=[...document.querySelectorAll('.tabs a')],pages=[...document.querySelectorAll('.page')];
+function show(id){
+  if(!document.getElementById(id))id='about';
+  tabs.forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+id));
+  pages.forEach(p=>p.classList.toggle('on',p.id===id));
+  revealNow();
+  if(id==='research')LAB.start();
+}
+tabs.forEach(t=>t.addEventListener('click',e=>{e.preventDefault();const id=t.getAttribute('href').slice(1);show(id);try{history.replaceState(null,'','#'+id)}catch(_){}if(innerWidth<980)document.querySelector('.tabs').scrollIntoView({behavior:'smooth'});}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* ---------- typed subtitle ---------- */
+const words=['adaptive optics','wavefront reconstruction','computational imaging','image restoration','deep learning'];
+let wi=0,ci=0,del=false;const ty=document.getElementById('typed');
+(function type(){const w=words[wi];ty.textContent='> '+w.slice(0,ci);
+  if(!del&&ci<w.length)ci++;else if(del&&ci>0)ci--;else if(!del){del=true;return setTimeout(type,1600)}else{del=false;wi=(wi+1)%words.length}
+  setTimeout(type,del?35:70)})();
+
+/* ---------- reveal + counters ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const c=e.target.querySelector('.count');if(c&&!c.done){c.done=1;let n=0,to=+c.dataset.to;const s=setInterval(()=>{c.textContent=++n;if(n>=to)clearInterval(s)},120)}io.unobserve(e.target)}}),{threshold:.15});
+function revealNow(){document.querySelectorAll('.page.on .reveal:not(.in)').forEach(el=>io.observe(el))}
+
+/* ---------- card spotlight ---------- */
+document.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')});
+
+/* ---------- publication filter ---------- */
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.pub').forEach(p=>p.classList.toggle('hide',b.dataset.f!=='all'&&p.dataset.t!==b.dataset.f))});
+
+/* ---------- background: stars + wavefronts that flatten near the cursor ---------- */
+const sky=document.getElementById('sky'),g=sky.getContext('2d');let W,H,stars=[],mx=-9999,my=-9999,t=0;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){W=sky.width=innerWidth*devicePixelRatio;H=sky.height=innerHeight*devicePixelRatio;
+  stars=Array.from({length:Math.round(innerWidth*innerHeight/5000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,p:Math.random()*6}))}
+addEventListener('resize',size);size();
+addEventListener('pointermove',e=>{mx=e.clientX*devicePixelRatio;my=e.clientY*devicePixelRatio});
+function frame(){g.clearRect(0,0,W,H);
+  for(const s of stars){const a=.35+.35*Math.sin(t*1.5+s.p);g.fillStyle=`rgba(200,220,255,${a})`;g.beginPath();g.arc(s.x,s.y,s.r*devicePixelRatio,0,7);g.fill()}
+  const n=7,gap=H/(n+1),R=260*devicePixelRatio;
+  for(let i=1;i<=n;i++){const y0=gap*i;g.beginPath();
+    for(let x=0;x<=W;x+=8){const d=Math.hypot(x-mx,y0-my),k=1-Math.exp(-(d*d)/(R*R));
+      const y=y0+k*(18*Math.sin(x*.004+t+i)+10*Math.sin(x*.011-t*1.3+i*2))*devicePixelRatio;x?g.lineTo(x,y):g.moveTo(x,y)}
+    const gr=g.createLinearGradient(0,0,W,0);gr.addColorStop(0,'rgba(94,231,255,0)');gr.addColorStop(.5,'rgba(94,231,255,.10)');gr.addColorStop(1,'rgba(167,139,250,0)');
+    g.strokeStyle=gr;g.lineWidth=1.2*devicePixelRatio;g.stroke()}
+  t+=.012;if(!still)requestAnimationFrame(frame)}
+frame();
+
+
+/* ---------- AO loop diagram ---------- */
+(function(){
+  const info={
+    star:'<b>Star.</b> A bright point of light whose wavefront starts out perfectly flat, so any distortion we measure comes from the atmosphere.',
+    atmo:'<b>Turbulent atmosphere.</b> Pockets of air at different temperatures bend light by different amounts and crumple the wavefront. Models often treat it as a few thin layers, for example at 1, 5 and 10 km above Mt John.',
+    tel:'<b>Telescope.</b> Collects the distorted light. Without correction its sharpness is limited by the atmosphere, not by the size of its mirror.',
+    dm:'<b>Deformable mirror.</b> Tiny actuators push and pull its surface into the opposite shape of the distortion, flattening the wavefront hundreds of times a second.',
+    bs:'<b>Beam splitter.</b> Sends part of the light to the wavefront sensor and the rest on to the science camera.',
+    wfs:'<b>Wavefront sensor.</b> Shack-Hartmann, pyramid or bi-o edge. It never sees the phase directly, only intensity patterns that encode it.',
+    cnn:'<b>CNN reconstructor (my PhD).</b> Instead of the classic least-squares matrix, a convolutional neural network reads the sensor image and estimates the wavefront, which the controller turns into mirror commands.',
+    cam:'<b>Science camera.</b> Receives the corrected light. Image quality is measured by the Strehl ratio, where 1.0 means a perfect, diffraction-limited image.'
+  };
+  const svg=document.querySelector('.loop-svg'),box=document.getElementById('loopInfo');if(!svg)return;
+  svg.querySelectorAll('.node').forEach(n=>{
+    const pick=()=>{svg.classList.add('dim');svg.querySelectorAll('.node').forEach(m=>m.classList.toggle('sel',m===n));box.innerHTML=info[n.dataset.k]};
+    n.addEventListener('click',pick);n.addEventListener('mouseenter',pick);
+  });
+  svg.addEventListener('mouseleave',()=>svg.classList.remove('dim'));
+})();
+
+/* ---------- live AO lab ---------- */
+const LAB=(function(){
+  const cP=document.getElementById('cvPhase');if(!cP)return{start(){}};
+  const cW=document.getElementById('cvWfs'),cS=document.getElementById('cvPsf');
+  const gP=cP.getContext('2d'),gW=cW.getContext('2d'),gS=cS.getContext('2d');
+  const N=64,NX=256,P=128,C=(N-1)/2,R=N/2-0.5;
+  function fft(re,im,inv){const n=re.length;
+    for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+    for(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a),h=len>>1;
+      for(let i=0;i<n;i+=len){let cr=1,ci=0;for(let k=0;k<h;k++){const p=i+k,q=p+h,vr=re[q]*cr-im[q]*ci,vi=re[q]*ci+im[q]*cr;
+        re[q]=re[p]-vr;im[q]=im[p]-vi;re[p]+=vr;im[p]+=vi;const t=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=t}}}}
+  function fft2(re,im,w,h,inv){const ar=new Float64Array(w),ai=new Float64Array(w);
+    for(let y=0;y<h;y++){const o=y*w;for(let x=0;x<w;x++){ar[x]=re[o+x];ai[x]=im[o+x]}fft(ar,ai,inv);for(let x=0;x<w;x++){re[o+x]=ar[x];im[o+x]=ai[x]}}
+    const br=new Float64Array(h),bi=new Float64Array(h);
+    for(let x=0;x<w;x++){for(let y=0;y<h;y++){br[y]=re[y*w+x];bi[y]=im[y*w+x]}fft(br,bi,inv);for(let y=0;y<h;y++){re[y*w+x]=br[y];im[y*w+x]=bi[y]}}}
+  /* Kolmogorov phase screen (periodic, 256 x 64) */
+  let seed=20261106;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const gauss=()=>Math.sqrt(-2*Math.log(rnd()+1e-12))*Math.cos(2*Math.PI*rnd());
+  const scr=new Float64Array(NX*N),si=new Float64Array(NX*N);
+  for(let y=0;y<N;y++)for(let x=0;x<NX;x++){const fx=(x<NX/2?x:x-NX)/NX,fy=(y<N/2?y:y-N)/N,f=Math.hypot(fx,fy),a=f?Math.pow(f,-11/6):0;scr[y*NX+x]=gauss()*a;si[y*NX+x]=gauss()*a}
+  fft2(scr,si,NX,N,true);
+  {let m=0,s=0;for(const v of scr)m+=v;m/=scr.length;for(let i=0;i<scr.length;i++){scr[i]-=m;s+=scr[i]*scr[i]}s=Math.sqrt(s/scr.length);for(let i=0;i<scr.length;i++)scr[i]/=s}
+  const pup=new Uint8Array(N*N);let npup=0,sxx=0;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(Math.hypot(x-C,y-C)<=R){pup[y*N+x]=1;npup++;sxx+=(x-C)*(x-C)}}
+  const phi=new Float64Array(N*N),res=new Float64Array(N*N),tmp=new Float64Array(N*N),blr=new Float64Array(N*N);
+  const Er=new Float64Array(P*P),Ei=new Float64Array(P*P);
+  const st={mode:'cnn',wfs:'sh',dr0:8,wind:true,off:0,S:0,run:false,vis:false,last:0};
+  const amp=d=>0.86*Math.pow(d,5/6);
+  function sample(){const a=amp(st.dr0),o=st.off,x0=Math.floor(o),f=o-x0;
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i0=(x+x0)%NX,i1=(i0+1)%NX;phi[y*N+x]=a*((1-f)*scr[y*NX+i0]+f*scr[y*NX+i1])}
+    let m=0,bx=0,by=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(pup[y*N+x]){const v=phi[y*N+x];m+=v;bx+=v*(x-C);by+=v*(y-C)}
+    m/=npup;bx/=sxx;by/=sxx;for(let y=0;y<N;y++)for(let x=0;x<N;x++)phi[y*N+x]-=m+bx*(x-C)+by*(y-C)}
+  function blur(src,dst,r){
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++){let s=0,c=0;for(let k=-r;k<=r;k++){const xx=x+k;if(xx>=0&&xx<N){s+=src[y*N+xx];c++}}tmp[y*N+x]=s/c}
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++){let s=0,c=0;for(let k=-r;k<=r;k++){const yy=y+k;if(yy>=0&&yy<N){s+=tmp[yy*N+x];c++}}dst[y*N+x]=s/c}}
+  function correct(){
+    if(st.mode==='off'){res.set(phi);return}
+    const r=st.mode==='ls'?6:3,g=st.mode==='ls'?0.85:0.95;blur(phi,blr,r);
+    for(let i=0;i<N*N;i++)res[i]=phi[i]-g*blr[i];
+    if(st.mode==='ls')for(let i=0;i<N*N;i++)res[i]+=0.12*Math.sin(i*0.37+st.off*0.9);}
+  /* colour maps */
+  function div(t){t=Math.max(-1,Math.min(1,t));const a=Math.abs(t);
+    return t<0?[10+40*a,25+170*a,60+195*a]:[10+234*a,25+90*a,60+122*a]}
+  function inferno(t){t=Math.max(0,Math.min(1,t));const st_=[[0,0,4],[40,11,84],[101,21,110],[159,42,99],[212,72,66],[245,125,21],[250,193,39],[252,255,164]];
+    const p=t*(st_.length-1),i=Math.min(st_.length-2,Math.floor(p)),f=p-i,A=st_[i],B=st_[i+1];return[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f,A[2]+(B[2]-A[2])*f]}
+  function ice(t){t=Math.max(0,Math.min(1,t));return[30*t+225*t*t*t,60*t+190*t*t,90+165*t]}
+  const offP=document.createElement('canvas');offP.width=offP.height=N;const oP=offP.getContext('2d'),imP=oP.createImageData(N,N);
+  const offW=document.createElement('canvas');offW.width=offW.height=2*N;const oW=offW.getContext('2d'),imW=oW.createImageData(2*N,2*N);
+  const offS=document.createElement('canvas');offS.width=offS.height=N;const oS=offS.getContext('2d'),imS=oS.createImageData(N,N);
+  function drawPhase(){const d=imP.data,clip=4;
+    for(let i=0;i<N*N;i++){const k=i*4;if(!pup[i]){d[k]=d[k+1]=d[k+2]=6;d[k+3]=255;continue}const c=div(phi[i]/clip);d[k]=c[0];d[k+1]=c[1];d[k+2]=c[2];d[k+3]=255}
+    oP.putImageData(imP,0,0);gP.imageSmoothingEnabled=true;gP.imageSmoothingQuality='high';gP.drawImage(offP,0,0,192,192)}
+  /* sensor */
+  const gx=new Float64Array(N*N),gy=new Float64Array(N*N);let KS=0,KP=0;
+  function grads(){for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;
+    gx[i]=(phi[y*N+Math.min(N-1,x+1)]-phi[y*N+Math.max(0,x-1)])/2;gy[i]=(phi[Math.min(N-1,y+1)*N+x]-phi[Math.max(0,y-1)*N+x])/2}}
+  const spot=document.createElement('canvas');spot.width=spot.height=20;{const s=spot.getContext('2d'),gr=s.createRadialGradient(10,10,0,10,10,10);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(190,240,255,.9)');gr.addColorStop(1,'rgba(94,231,255,0)');s.fillStyle=gr;s.fillRect(0,0,20,20)}
+  function drawSH(){gW.fillStyle='#02040a';gW.fillRect(0,0,192,192);const L=8,cs=192/L,sub=N/L;
+    gW.strokeStyle='rgba(94,231,255,.10)';gW.lineWidth=1;
+    for(let j=0;j<L;j++)for(let i=0;i<L;i++){const cx=(i+.5)*sub-.5,cy=(j+.5)*sub-.5;if(Math.hypot(cx-C,cy-C)>R-1)continue;
+      let sx=0,sy=0,c=0;for(let y=j*sub;y<(j+1)*sub;y++)for(let x=i*sub;x<(i+1)*sub;x++){if(!pup[y*N+x])continue;sx+=gx[y*N+x];sy+=gy[y*N+x];c++}
+      if(!c)continue;sx/=c;sy/=c;const ox=Math.max(-cs*.42,Math.min(cs*.42,sx*KS)),oy=Math.max(-cs*.42,Math.min(cs*.42,sy*KS));
+      gW.strokeRect(i*cs+.5,j*cs+.5,cs-1,cs-1);gW.drawImage(spot,(i+.5)*cs+ox-7,(j+.5)*cs+oy-7,14,14)}}
+  const gxs=new Float64Array(N*N),gys=new Float64Array(N*N);
+  function drawQuad(kind){const d=imW.data,W2=2*N;d.fill(0);blur(gx,gxs,1);blur(gy,gys,1);
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(!pup[i])continue;
+      const sx=Math.tanh(gxs[i]*KP*1.3),sy=Math.tanh(gys[i]*KP*1.3);let v;
+      if(kind==='py')v=[(1+sx+sy)/3,(1-sx+sy)/3,(1+sx-sy)/3,(1-sx-sy)/3];
+      else v=[(1+sx)/2,(1-sx)/2,(1+sy)/2,(1-sy)/2];
+      const pos=[[0,0],[N,0],[0,N],[N,N]];
+      for(let q=0;q<4;q++){const k=((y+pos[q][1])*W2+x+pos[q][0])*4,c=ice(Math.max(0,v[q])*0.95);d[k]=c[0];d[k+1]=c[1];d[k+2]=c[2];d[k+3]=255}}
+    for(let k=3;k<d.length;k+=4)if(!d[k]){d[k-3]=2;d[k-2]=4;d[k-1]=10;d[k]=255}
+    oW.putImageData(imW,0,0);gW.imageSmoothingEnabled=true;gW.imageSmoothingQuality='high';gW.drawImage(offW,0,0,192,192);
+    gW.font='600 9px JetBrains Mono, monospace';gW.fillStyle='rgba(255,255,255,.75)';
+    const lab=kind==='py'?['1','2','3','4']:['x · T','x · R','y · T','y · R'];[[6,13],[102,13],[6,109],[102,109]].forEach((p,q)=>gW.fillText(lab[q],p[0],p[1]))}
+  /* PSF */
+  function psf(){Er.fill(0);Ei.fill(0);const o=(P-N)/2;
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(!pup[i])continue;const k=(y+o)*P+x+o;Er[k]=Math.cos(res[i]);Ei[k]=Math.sin(res[i])}
+    fft2(Er,Ei,P,P,false);const I0=npup*npup,S=(Er[0]*Er[0]+Ei[0]*Ei[0])/I0,d=imS.data,h=N/2;
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++){const yy=(y-h+P)%P,xx=(x-h+P)%P,k=yy*P+xx,I=(Er[k]*Er[k]+Ei[k]*Ei[k])/I0;
+      const t=(Math.log10(I+1e-6)+4.2)/4.2,c=inferno(t),j=(y*N+x)*4;d[j]=c[0];d[j+1]=c[1];d[j+2]=c[2];d[j+3]=255}
+    oS.putImageData(imS,0,0);gS.imageSmoothingEnabled=true;gS.imageSmoothingQuality='high';gS.drawImage(offS,0,0,192,192);return S}
+  const sv=document.getElementById('strehlV'),sb=document.getElementById('strehlBar');
+  function frame(){sample();correct();grads();drawPhase();
+    if(st.wfs==='sh')drawSH();else drawQuad(st.wfs);
+    const S=psf();st.S=st.S?st.S*0.75+S*0.25:S;sv.textContent=st.S.toFixed(2);sb.style.width=Math.min(100,st.S*100)+'%'}
+  /* calibration of sensor gains at the default turbulence */
+  sample();grads();{let a=0,c=0;for(let i=0;i<N*N;i++)if(pup[i]){a+=gx[i]*gx[i]+gy[i]*gy[i];c++}const g=Math.sqrt(a/c/2);KP=0.9/g;KS=5/g;}
+  function loop(t){if(!st.run)return;requestAnimationFrame(loop);if(!st.vis||document.hidden||t-st.last<33)return;st.last=t;if(st.wind)st.off=(st.off+0.5)%NX;frame()}
+  const caps={sh:'Shack-Hartmann: an array of lenslets makes a grid of spots. Each spot shifts with the local slope of the wavefront.',
+    py:'Pyramid: a glass pyramid at the focus splits the light into four pupil images. Their brightness differences encode the slopes.',
+    bio:'Bi-O edge: two knife-edge amplitude masks, one in x and one in y, give four pupils. More sensitive to noise than the pyramid (Clare, 2025).'};
+  const wc=document.getElementById('wfsCap');wc.textContent=caps.sh;
+  document.getElementById('wfsSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.wfs=b.dataset.w;wc.textContent=caps[st.wfs];
+    document.querySelectorAll('#wfsSeg button').forEach(x=>x.classList.toggle('on',x===b));frame()});
+  document.getElementById('modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.mode=b.dataset.m;st.S=0;
+    document.querySelectorAll('#modeSeg button').forEach(x=>x.classList.toggle('on',x===b));frame()});
+  const dr=document.getElementById('dr0'),dv=document.getElementById('dr0V');
+  dr.addEventListener('input',()=>{st.dr0=+dr.value;dv.textContent='D/r₀ = '+dr.value;st.S=0;frame()});
+  const wb=document.getElementById('windBtn');wb.addEventListener('click',()=>{st.wind=!st.wind;wb.classList.toggle('on',st.wind);wb.textContent=st.wind?'On':'Off'});
+  new IntersectionObserver(es=>{st.vis=es[0].isIntersecting},{threshold:.05}).observe(document.getElementById('lab'));
+  return{start(){frame();if(!st.run){st.run=true;requestAnimationFrame(loop)}},stop(){st.run=false},state:st,frame};
+})();
+
+/* ---------- cite + lightbox ---------- */
+document.querySelectorAll('.cite').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.c;
+  const ok=()=>{b.textContent='Copied ✓';b.classList.add('done');setTimeout(()=>{b.textContent='Cite';b.classList.remove('done')},1800)};
+  const fb=()=>{try{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();ok()}catch(_){prompt('Copy this citation:',t)}};
+  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(_){fb()}}));
+(function(){const lb=document.createElement('div');lb.className='lightbox';lb.innerHTML='<img alt=""><p></p>';document.body.appendChild(lb);
+  document.querySelectorAll('.pfig[data-full]').forEach(f=>f.addEventListener('click',()=>{lb.querySelector('img').src=f.dataset.full;lb.querySelector('p').textContent=f.dataset.cap||'';lb.classList.add('on')}));
+  lb.addEventListener('click',()=>lb.classList.remove('on'));addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')})})();
+
+/* ---------- feature card visuals ---------- */
+(function(){
+  const N=document.getElementById('pxNoisy'),C=document.getElementById('pxClean');if(!N)return;
+  const cols=24,rows=9;N.style.gridTemplateRows=C.style.gridTemplateRows=`repeat(${rows},1fr)`;
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+    const u=x/cols,v=y/rows,base=.5+.5*Math.sin(u*6+v*3)*Math.cos(v*4-u*2);
+    const hue=290-base*90,l=18+base*38;
+    const c=document.createElement('i');c.style.background=`hsl(${hue},70%,${l}%)`;C.appendChild(c);
+    const n=document.createElement('i'),k=(Math.random()-.5)*40;n.style.background=`hsl(${hue+k*2},${40+Math.random()*40}%,${Math.max(5,l+k)}%)`;N.appendChild(n)}
+  setInterval(()=>{for(const n of N.children){if(Math.random()<.15){const k=(Math.random()-.5)*60;n.style.filter=`brightness(${1+k/60})`}}},180);
+  const svg=document.querySelector('.net');if(!svg)return;const E=svg.querySelector('.edges'),V=svg.querySelector('.nodes'),ns='http://www.w3.org/2000/svg';
+  const L=[[3,70],[5,135],[5,200],[2,265]],pts=L.map(([n,x])=>Array.from({length:n},(_,i)=>[x,(i+1)*140/(n+1)]));
+  for(let l=0;l<pts.length-1;l++)for(const a of pts[l])for(const b of pts[l+1]){const e=document.createElementNS(ns,'line');e.setAttribute('x1',a[0]);e.setAttribute('y1',a[1]);e.setAttribute('x2',b[0]);e.setAttribute('y2',b[1]);E.appendChild(e);
+    if(Math.random()<.3){const p=e.cloneNode();p.classList.add('pulse');p.style.animationDelay=(l*.55+Math.random()*.4)+'s';E.appendChild(p)}}
+  pts.forEach((layer,l)=>layer.forEach(([x,y])=>{const c=document.createElementNS(ns,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',6);c.classList.add('hot');c.style.animationDelay=(l*.55)+'s';V.appendChild(c)}));
+})();
+let h0='';try{h0=location.hash.slice(1)}catch(_){}
+show(h0||'about');
+if(innerWidth>=980)addEventListener('load',()=>setTimeout(()=>scrollTo(0,0),0));
+</script>
+</body>
+</html>
